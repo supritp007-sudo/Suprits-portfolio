@@ -12,19 +12,20 @@ const iconMap = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-20 sm:py-24">
+    <section id="skills" className="relative py-20 sm:py-24 border-t border-white/[0.05]">
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[620px] rounded-full bg-blue-600/8 blur-[130px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Capabilities"
+          eyebrow="02 · Capabilities"
           title="Technical Skills"
-          subtitle="Core programming languages, analytics libraries, tools, and foundational Computer Science concepts."
+          subtitle="Core programming languages, analytics libraries, tools, and foundational Computer Science disciplines."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillCategories.map((category, idx) => {
             const IconComponent = iconMap[category.icon] || Code2;
+            const categoryNumber = String(idx + 1).padStart(2, '0');
             return (
               <motion.div
                 key={category.id}
@@ -34,9 +35,8 @@ export default function Skills() {
                 transition={{ duration: 0.48, delay: idx * 0.08 }}
                 className={`glass-card glass-card-hover rounded-2xl p-6 sm:p-7 relative overflow-hidden ${category.borderHover}`}
               >
-                {/* Top Subtle Gradient Wash */}
                 <div
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${category.accent} opacity-60`}
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${category.accent} opacity-50`}
                 />
 
                 <div className="relative z-10">
@@ -54,6 +54,7 @@ export default function Skills() {
                         </p>
                       </div>
                     </div>
+                    <span className="font-mono text-xs text-slate-500">{categoryNumber}</span>
                   </div>
 
                   {/* Progress-Free Skill Badges */}

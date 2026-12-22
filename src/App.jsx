@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -17,6 +18,13 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [placeholderInfo, setPlaceholderInfo] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
@@ -85,6 +93,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#060913] text-slate-100 relative">
+      {/* Subtle top reading progress bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 origin-left z-[60]"
+      />
+
       <Navbar activeSection={activeSection} onDownloadResume={handleDownloadResume} />
 
       <main>

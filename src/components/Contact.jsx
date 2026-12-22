@@ -11,9 +11,17 @@ import {
   Check,
   ExternalLink,
   AlertCircle,
+  Clock,
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { personalInfo, socialLinks, contactConfig } from '../data/portfolioData';
+
+const quickSubjects = [
+  'Internship Opportunity',
+  'Data Analytics Role',
+  'Project Collaboration',
+  'General Inquiry',
+];
 
 export default function Contact({ onSocialClick, onNotify }) {
   const [formData, setFormData] = useState({
@@ -93,27 +101,26 @@ export default function Contact({ onSocialClick, onNotify }) {
       return;
     }
 
-    // Client-side static portfolio delivery flow: validate, confirm, and provide 1-click mailto + copy
     setTimeout(() => {
       setSubmitting(false);
       setSubmittedPayload({ ...payload, deliveredDirect: false });
       onNotify?.('Message prepared! Click "Open in Email App" to send.');
-    }, 300);
+    }, 280);
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24">
+    <section id="contact" className="relative py-20 sm:py-24 border-t border-white/[0.05]">
       <div className="pointer-events-none absolute right-1/4 bottom-0 h-80 w-80 rounded-full bg-purple-600/10 blur-[130px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Get In Touch"
+          eyebrow="06 · Get In Touch"
           title={contactConfig.heading}
           subtitle={contactConfig.description}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Info & Placeholders */}
+          {/* Left Column: Direct Info & Socials */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -128,7 +135,7 @@ export default function Contact({ onSocialClick, onNotify }) {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">Email</p>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Email</p>
                   <a
                     href={`mailto:${personalInfo.email}`}
                     className="block truncate text-sm font-medium text-white hover:text-cyan-300 transition-colors"
@@ -158,10 +165,10 @@ export default function Contact({ onSocialClick, onNotify }) {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">Phone</p>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Phone</p>
                   <a
                     href={personalInfo.phoneHref}
-                    className="text-sm font-medium text-white hover:text-cyan-300 transition-colors"
+                    className="text-sm font-medium text-white hover:text-cyan-300 transition-colors tabular-nums"
                   >
                     {personalInfo.phone}
                   </a>
@@ -187,7 +194,7 @@ export default function Contact({ onSocialClick, onNotify }) {
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-400">Location</p>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Location</p>
                 <p className="text-sm font-medium text-white">{personalInfo.location}</p>
               </div>
             </div>
@@ -203,7 +210,7 @@ export default function Contact({ onSocialClick, onNotify }) {
               Email Suprit Directly
             </a>
 
-            {/* LinkedIn & GitHub Placeholders */}
+            {/* LinkedIn & GitHub Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
@@ -216,7 +223,7 @@ export default function Contact({ onSocialClick, onNotify }) {
                 </div>
                 <p className="mt-2.5 text-sm font-semibold text-white">LinkedIn</p>
                 <p className="text-[11px] font-mono text-slate-400 mt-0.5 truncate">
-                  {socialLinks.linkedin.url ? 'View Profile' : 'Profile Link Placeholder'}
+                  {socialLinks.linkedin.url ? 'View Profile' : 'Connect / Request Link'}
                 </p>
               </button>
 
@@ -231,7 +238,9 @@ export default function Contact({ onSocialClick, onNotify }) {
                 </div>
                 <p className="mt-2.5 text-sm font-semibold text-white">GitHub</p>
                 <p className="text-[11px] font-mono text-slate-400 mt-0.5 truncate">
-                  {socialLinks.github.url ? 'View Profile' : 'Profile Link Placeholder'}
+                  {socialLinks.github.url
+                    ? socialLinks.github.url.replace('https://', '')
+                    : 'Connect / Request Link'}
                 </p>
               </button>
             </div>
@@ -245,10 +254,18 @@ export default function Contact({ onSocialClick, onNotify }) {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8"
           >
-            <h3 className="font-display text-xl font-bold text-white mb-1">Send a Message</h3>
-            <p className="text-sm text-slate-400 mb-6">
-              Fill out the form below to compose an inquiry or internship opportunity message.
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-5 border-b border-white/[0.07]">
+              <div>
+                <h3 className="font-display text-xl font-bold text-white">Send a Message</h3>
+                <p className="text-sm text-slate-400 mt-1">
+                  Share an internship role, analytics inquiry, or collaboration idea.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono text-emerald-300 shrink-0">
+                <Clock className="h-3 w-3" />
+                Replies within 24h
+              </span>
+            </div>
 
             {submittedPayload ? (
               <div className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-6 space-y-4">
@@ -356,18 +373,36 @@ export default function Contact({ onSocialClick, onNotify }) {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2"
-                  >
-                    Subject
-                  </label>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <label
+                      htmlFor="contact-subject"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-300"
+                    >
+                      Subject
+                    </label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {quickSubjects.map((topic) => (
+                        <button
+                          key={topic}
+                          type="button"
+                          onClick={() => setFormData((prev) => ({ ...prev, subject: topic }))}
+                          className={`rounded-md border px-2 py-0.5 text-[11px] font-mono transition-colors cursor-pointer ${
+                            formData.subject === topic
+                              ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-200'
+                              : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          {topic}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <input
                     id="contact-subject"
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Internship opportunity, project collaboration..."
+                    placeholder="Select a topic above or enter your subject..."
                     className="w-full rounded-xl border border-white/12 bg-[#060913]/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
                   />
                   {errors.subject && (

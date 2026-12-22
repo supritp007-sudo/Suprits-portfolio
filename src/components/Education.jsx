@@ -5,10 +5,10 @@ import { educationData } from '../data/portfolioData';
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-20 sm:py-24">
+    <section id="education" className="relative py-20 sm:py-24 border-t border-white/[0.05]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Academic Journey"
+          eyebrow="04 · Academic Journey"
           title="Education"
           subtitle="Academic milestones shaping my foundation in Computer Science, Mathematics, and Engineering."
         />
@@ -17,7 +17,7 @@ export default function Education() {
           {/* Vertical Gradient Timeline Rail */}
           <div className="absolute left-2.5 sm:left-4 top-2 bottom-2 w-0.5 bg-gradient-to-b from-purple-500 via-blue-500 to-cyan-400/30" />
 
-          <div className="space-y-8">
+          <div className="space-y-7">
             {educationData.map((edu, index) => (
               <motion.div
                 key={edu.id}
@@ -27,7 +27,7 @@ export default function Education() {
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 className="relative"
               >
-                {/* Timeline Dot */}
+                {/* Timeline Node */}
                 <span className="absolute -left-[22px] sm:-left-[31px] top-6 flex h-5 w-5 items-center justify-center rounded-full bg-[#060913] border-2 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.55)]">
                   <span className="h-2 w-2 rounded-full bg-cyan-300" />
                 </span>
@@ -56,11 +56,11 @@ export default function Education() {
                     </div>
 
                     <div className="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-mono text-slate-300">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-mono text-slate-300 tabular-nums">
                         <Calendar className="h-3.5 w-3.5 text-cyan-400" />
                         {edu.period}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-200">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-200 tabular-nums">
                         <Award className="h-3.5 w-3.5 text-cyan-300" />
                         {edu.scoreLabel}: {edu.scoreValue}
                       </span>

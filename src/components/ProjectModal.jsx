@@ -38,7 +38,6 @@ export default function ProjectModal({ project, onClose, onProjectGithubClick })
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-card rounded-2xl p-6 sm:p-8 border border-white/15"
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
@@ -75,7 +74,10 @@ export default function ProjectModal({ project, onClose, onProjectGithubClick })
               </h4>
               <ul className="space-y-3">
                 {project.highlights.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-sm sm:text-base text-slate-200 leading-relaxed"
+                  >
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-cyan-400 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -107,7 +109,7 @@ export default function ProjectModal({ project, onClose, onProjectGithubClick })
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white hover:border-purple-400/50 hover:bg-purple-500/15 transition-all cursor-pointer"
               >
                 <Github className="h-4 w-4 text-purple-300" />
-                {project.githubUrl ? 'Open Repository' : 'GitHub Repo (Placeholder)'}
+                {project.githubUrl ? 'Open Repository' : 'Source Repository'}
               </button>
               <button
                 type="button"
